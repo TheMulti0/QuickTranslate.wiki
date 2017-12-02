@@ -1,0 +1,25 @@
+**EasyTranslate** has only one translator one, it's called **"SeleniumClassicGoogleTranslator"** which uses the [classic Google Translate webpage](https://translate.google.com/). <br /> <br />
+So the first thing you gotta do is to create that translator. 
+ 
+```cs
+ITranslator translator = new SeleniumClassicGoogleTranslator();
+```
+This translator has 2 optional parameters, are:
+```cs
+//Maximum time repeating the operation if it failed (default is 3)
+int maxMethodLoop = 3;
+//Maximum time letting the Google Translate webpage work on the result.
+int timeFailsMilliseconds = 10000;
+```  
+Anyway, after that you gotta create a driver for Selenium.
+First, you need a driverFactory, "RemoteWebDriverFactory":
+```cs
+var driverFactory = new RemoteWebDriverFactory();
+```  
+Then create a driver, to specify which type of Selenium driver you want to use, you can use the DriverTypes enum (example: ``DriverTypes.PhantomJSDriver``), or you can specify the type of the driver object (example: ``typeof(ChromeDriver)``), and if for some reason the factory can't understand what driver have you meant, it will generate the PhantomJSDriver.
+```cs
+IRemoteWebDriver driver = driverFactory.Create(DriverTypes.ChromeDriver);
+``` <br /> <br />
+Now if you want to translate a word:
+```cs
+translator.Translate(new TranslateWord("Bonjour"), TranslateLanguages.English, driver)
