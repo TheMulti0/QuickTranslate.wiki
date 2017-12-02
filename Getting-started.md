@@ -19,8 +19,7 @@ var driverFactory = new RemoteWebDriverFactory();
 Then create a driver, to specify which type of Selenium driver you want to use, you can use the DriverTypes enum (example: ``DriverTypes.PhantomJSDriver``), or you can specify the type of the driver object (example: ``typeof(ChromeDriver)``), and if for some reason the factory can't understand what driver have you meant, it will generate the PhantomJSDriver.
 ```cs
 IRemoteWebDriver driver = driverFactory.Create(DriverTypes.ChromeDriver);
-``` 
-<br /> <br />
-Now if you want to translate a word:
+```  
+Now if you want to translate a word, you gotta create a new TranslateWord that it's word property is your word / sentence, and specify the language you want to translate to, and the driver:
 ```cs
 translator.Translate(new TranslateWord("Bonjour"), TranslateLanguages.English, driver)
