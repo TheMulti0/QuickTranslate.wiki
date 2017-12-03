@@ -1,0 +1,1 @@
+A simple overview of the [EasyTranslate package](https://www.nuget.org/packages/TheMulti0.EasyTranslate/)
