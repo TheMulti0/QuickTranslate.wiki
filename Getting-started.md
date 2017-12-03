@@ -17,9 +17,17 @@ First, you need a driverFactory, "RemoteWebDriverFactory":
 var driverFactory = new RemoteWebDriverFactory();
 ```  
 Then create a driver, to specify which type of Selenium driver you want to use, you can use the DriverTypes enum (example: ``DriverTypes.PhantomJSDriver``), or you can specify the type of the driver object (example: ``typeof(ChromeDriver)``), and if for some reason the factory can't understand what driver have you meant, it will generate the PhantomJSDriver.
+I personally recommend using the PhantomJS and Chrome drivers only.
 ```cs
 IRemoteWebDriver driver = driverFactory.Create(DriverTypes.ChromeDriver);
 ```  
 Now if you want to translate a word, you gotta create a new TranslateWord that it's word property is your word / sentence, and specify the language you want to translate to, and the driver:
 ```cs
-translator.Translate(new TranslateWord("Bonjour"), TranslateLanguages.English, driver)
+TranslateWord result = translator.Translate(new TranslateWord("Bonjour"), TranslateLanguages.English, driver)
+```
+
+Let's say you want to detect a word / sentence, you've gotta create a new TranslateWord, specify it and your driver.
+After that the method should return you a TranslateWord which includes your word, and it's (detected) language!
+```
+TranslateWord result  = translator.Detect(new TranslateWord("Hello there"), result.Driver);
+```
