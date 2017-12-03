@@ -4,7 +4,7 @@ So the first thing you gotta do is to create that translator.
 ```cs
 ITranslator translator = new SeleniumClassicGoogleTranslator();
 ```
-This translator has 2 optional parameters, are:
+This translator has 2 optional parameters (you don't have to create those variables, that's just for demonstration, are:
 ```cs
 //Maximum time repeating the operation if it failed (default is 3)
 int maxMethodLoop = 3;
@@ -28,6 +28,7 @@ TranslateWord result = translator.Translate(new TranslateWord("Bonjour"), Transl
 
 Let's say you want to detect a word / sentence, you've gotta create a new TranslateWord, specify it and your driver.
 After that the method should return you a TranslateWord which includes your word, and it's (detected) language!
-```
+```cs
 TranslateWord result  = translator.Detect(new TranslateWord("Hello there"), result.Driver);
-```
+```  
+So that's it! Hope you have fun using my package, and please contact me if you find any issue / suggestion!
